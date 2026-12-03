@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dual">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 
   <!-- Three.js WebGL Engine + Post-Processing for Realistic 3D Volumetric Stages -->
   <script type="importmap">
@@ -36,9 +36,9 @@
       <a href="#top" class="brand" aria-label="Orpheon Home">
         <span class="brand-prism" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="16,2 30,27 2,27" stroke="#72F5FF" stroke-width="1.35" fill="rgba(114,245,255,0.08)" />
-            <line x1="16" y1="2" x2="16" y2="27" stroke="#FF8BDD" stroke-width="1.1" stroke-opacity="0.9" />
-            <circle cx="16" cy="18" r="3.2" fill="#FF8BDD" fill-opacity="0.92" />
+            <polygon class="prism-poly" points="16,2 30,27 2,27" stroke-width="1.35" />
+            <line class="prism-line" x1="16" y1="2" x2="16" y2="27" stroke-width="1.1" stroke-opacity="0.9" />
+            <circle class="prism-dot" cx="16" cy="18" r="3.2" fill-opacity="0.92" />
           </svg>
         </span>
         <span class="brand-text">
@@ -64,12 +64,12 @@
           class="theme-switch"
           id="theme-toggle-btn"
           role="switch"
-          aria-checked="false"
-          aria-label="Toggle Dark Theme"
-          title="Switch between Editorial Light Blend and Full Dark Theme"
+          aria-checked="true"
+          aria-label="Toggle Light or Dark Theme"
+          title="Switch entire page between Light and Dark themes"
         >
-          <span class="theme-switch-option is-active" data-mode="dual">☀ Light</span>
-          <span class="theme-switch-option" data-mode="dark">☾ Dark</span>
+          <span class="theme-switch-option" data-mode="light">☀ Light</span>
+          <span class="theme-switch-option is-active" data-mode="dark">☾ Dark</span>
         </button>
         <a href="#private-sanctuary" class="btn btn--neon btn--sm">Private Event ↗</a>
       </div>
@@ -327,7 +327,7 @@
         <div class="chrono-chamber reveal">
           <div class="chrono-viewport holo-stage">
             <div class="holo-pill">
-              <span class="pulse-dot" style="background: #ff8bdd; box-shadow: 0 0 10px #ff8bdd;"></span>
+              <span class="pulse-dot pulse-dot--pink"></span>
               <span>CHRONO-SCAN // ACTIVE TEMPORAL RIG</span>
             </div>
             <canvas id="chrono-canvas" aria-label="3D Chrono-Era Holographic Restoration Stage"></canvas>
@@ -727,7 +727,7 @@
       <div class="container">
         <div class="private-hero-banner holo-stage reveal">
           <div class="holo-pill">
-            <span class="pulse-dot" style="background: #ff8bdd; box-shadow: 0 0 10px #ff8bdd;"></span>
+            <span class="pulse-dot pulse-dot--pink"></span>
             <span>EXCEPTIONAL · BY INVITATION // 3D CONCERT GRAND</span>
           </div>
           <canvas id="sanctuary-canvas" aria-label="3D Holographic Concert Grand Piano in Private Sanctuary"></canvas>
@@ -738,7 +738,7 @@
             <h2 class="section-title">
               Your Estate. Your Guests. <span class="hologram-type hologram-type--pink">History's Encore.<span class="holo-asterisk holo-asterisk--pink">✳</span></span>
             </h2>
-            <p class="lead-copy" style="margin-top: 0.9rem; color: #b6ceda;">
+            <p class="lead-copy" style="margin-top: 0.9rem;">
               Within 48 hours, Orpheon's optical architects transform your private residence, cliffside pavilion,
               superyacht, or gala into an invisible 3D volumetric concert hall and salon.
             </p>
@@ -768,7 +768,7 @@
                 <h3 class="tier-title">The Private Sanctuary Event</h3>
                 <span class="tier-price">BESPOKE COMMISSION</span>
               </div>
-              <p style="font-size: 1rem; color: #e8faff;">
+              <p style="font-size: 1rem; color: var(--text-primary);">
                 Unrestricted private deployment anywhere on Earth for 1 to 250 guests—calibrated to your personal
                 metadata or blended across your entire guest list.
               </p>
@@ -871,14 +871,14 @@
           <div class="brand">
             <span class="brand-prism" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="16,2 30,27 2,27" stroke="#72F5FF" stroke-width="1.35" fill="rgba(114,245,255,0.08)" />
-                <line x1="16" y1="2" x2="16" y2="27" stroke="#FF8BDD" stroke-width="1.1" stroke-opacity="0.9" />
-                <circle cx="16" cy="18" r="3.2" fill="#FF8BDD" fill-opacity="0.92" />
+                <polygon class="prism-poly" points="16,2 30,27 2,27" stroke-width="1.35" />
+                <line class="prism-line" x1="16" y1="2" x2="16" y2="27" stroke-width="1.1" stroke-opacity="0.9" />
+                <circle class="prism-dot" cx="16" cy="18" r="3.2" fill-opacity="0.92" />
               </svg>
             </span>
             <span class="brand-text">
-              <span class="brand-name" style="color: #e8faff;">ORPHEON</span>
-              <span class="brand-sub" style="color: #a7bfce;">Maison Volumétrique</span>
+              <span class="brand-name">ORPHEON</span>
+              <span class="brand-sub">Maison Volumétrique</span>
             </span>
           </div>
           <p class="footer-motto">
@@ -925,6 +925,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=5"></script>
 </body>
 </html>

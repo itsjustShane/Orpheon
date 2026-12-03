@@ -8,6 +8,15 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
+function isLightTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light';
+}
+
+function onThemeChange(cb) {
+  window.addEventListener('orpheon-theme', (e) => cb(e.detail === 'light'));
+  cb(isLightTheme());
+}
+
 /* ==========================================================================
    1. Custom GLSL Realistic Volumetric Hologram Shader & Spotlight Cones
    ========================================================================== */
@@ -700,6 +709,22 @@ function initHero3D() {
     { passive: true }
   );
 
+  onThemeChange((light) => {
+    holoMat.uniforms.uPrimary.value.setHex(light ? 0x067d96 : 0x72f5ff);
+    holoMat.uniforms.uSecondary.value.setHex(light ? 0xb81c88 : 0xff8bdd);
+    holoMat.uniforms.uCore.value.setHex(light ? 0x183c52 : 0x10324a);
+    deck.material.color.setHex(light ? 0xcfe0ea : 0x06131f);
+    deckRing.material.color.setHex(light ? 0x08849c : 0x72f5ff);
+    glowMat.color.setHex(light ? 0x08849c : 0x72f5ff);
+    particles.material.color.setHex(light ? 0x08849c : 0x72f5ff);
+    beamCyan.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    beamPink.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    beamCyan.material.uniforms.uColor.value.setHex(light ? 0x08849c : 0x72f5ff);
+    beamPink.material.uniforms.uColor.value.setHex(light ? 0xc22591 : 0xff8bdd);
+    beamCyan.material.needsUpdate = true;
+    beamPink.material.needsUpdate = true;
+  });
+
   let visible = true;
   observeVisibility(canvas, (v) => (visible = v));
 
@@ -788,6 +813,17 @@ function initPantheon3D() {
   const beam = createVolumetricBeam(0x72f5ff, 0.22, 1.35, 3.4, 0.11);
   beam.position.y = 0.5;
   scene.add(beam);
+
+  onThemeChange((light) => {
+    cyanHolo.uniforms.uPrimary.value.setHex(light ? 0x067d96 : 0x72f5ff);
+    cyanHolo.uniforms.uSecondary.value.setHex(light ? 0xb81c88 : 0xff8bdd);
+    pinkHolo.uniforms.uPrimary.value.setHex(light ? 0xb81c88 : 0xff8bdd);
+    pinkHolo.uniforms.uSecondary.value.setHex(light ? 0x067d96 : 0x72f5ff);
+    stringMat.color.setHex(light ? 0x06677a : 0xa4faff);
+    beam.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    beam.material.uniforms.uColor.value.setHex(light ? 0x08849c : 0x72f5ff);
+    beam.material.needsUpdate = true;
+  });
 
   const metadataByArchetype = [
     {
@@ -996,13 +1032,16 @@ function initChrono3D() {
     if (linkEl) linkEl.textContent = p.link;
     if (narrativeEl) narrativeEl.textContent = p.narrative;
 
-    holoMat.uniforms.uPrimary.value.setHex(p.c1);
-    holoMat.uniforms.uSecondary.value.setHex(p.c2);
-    scannerRing.material.color.setHex(p.c1);
+    const light = isLightTheme();
+    const c1 = light ? (p.c1 === 0x72f5ff ? 0x067d96 : 0xb81c88) : p.c1;
+    const c2 = light ? (p.c2 === 0xe6c187 ? 0xb57c28 : 0x067d96) : p.c2;
+    holoMat.uniforms.uPrimary.value.setHex(c1);
+    holoMat.uniforms.uSecondary.value.setHex(c2);
+    scannerRing.material.color.setHex(c1);
     beams.forEach((b, idx) => {
       const i = idx - 2;
       b.rotation.z = -i * p.spread;
-      b.material.uniforms.uColor.value.setHex(idx % 2 === 0 ? p.c1 : p.c2);
+      b.material.uniforms.uColor.value.setHex(idx % 2 === 0 ? c1 : c2);
     });
 
     pills.forEach((pill) => pill.classList.toggle('is-active', Number(pill.dataset.year) === year));
@@ -1011,6 +1050,16 @@ function initChrono3D() {
   slider.addEventListener('input', (e) => applyYear(e.target.value));
   pills.forEach((pill) => pill.addEventListener('click', () => applyYear(pill.dataset.year)));
   applyYear(1974);
+
+  onThemeChange((light) => {
+    holoMat.uniforms.uCore.value.setHex(light ? 0x1d354a : 0x10324a);
+    stringMat.color.setHex(light ? 0x091520 : 0xffffff);
+    beams.forEach((b) => {
+      b.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+      b.material.needsUpdate = true;
+    });
+    applyYear(slider.value);
+  });
 
   let visible = true;
   observeVisibility(canvas, (v) => (visible = v));
@@ -1080,6 +1129,13 @@ function initSanctuary3D() {
   stage.position.set(0.88, -0.08, 0);
   scene.add(stage);
 
+  onThemeChange((light) => {
+    cyanHolo.uniforms.uPrimary.value.setHex(light ? 0x067d96 : 0x72f5ff);
+    cyanHolo.uniforms.uSecondary.value.setHex(light ? 0xb81c88 : 0xff8bdd);
+    pinkHolo.uniforms.uPrimary.value.setHex(light ? 0xb81c88 : 0xff8bdd);
+    pinkHolo.uniforms.uSecondary.value.setHex(light ? 0xb57c28 : 0xe6c187);
+  });
+
   let visible = true;
   observeVisibility(canvas, (v) => (visible = v));
 
@@ -1118,6 +1174,7 @@ function initPhotonBackdrop() {
   function render(t) {
     const w = (canvas.width = window.innerWidth);
     const h = (canvas.height = window.innerHeight);
+    const light = isLightTheme();
     ctx.clearRect(0, 0, w, h);
     motes.forEach((m) => {
       m.y += m.vy;
@@ -1128,7 +1185,13 @@ function initPhotonBackdrop() {
       const a = 0.22 * (0.6 + 0.4 * Math.sin(t * 0.002 + m.phase));
       ctx.beginPath();
       ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
-      ctx.fillStyle = m.cyan ? `rgba(114, 245, 255, ${a})` : `rgba(255, 139, 221, ${a})`;
+      ctx.fillStyle = m.cyan
+        ? light
+          ? `rgba(8, 132, 156, ${a})`
+          : `rgba(114, 245, 255, ${a})`
+        : light
+          ? `rgba(194, 37, 145, ${a})`
+          : `rgba(255, 139, 221, ${a})`;
       ctx.fill();
     });
     requestAnimationFrame(render);
@@ -1169,10 +1232,11 @@ function initBoundaryField() {
       canvas.height = h * DPR;
     }
 
+    const light = isLightTheme();
     ctx.save();
     ctx.scale(DPR, DPR);
     ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = 'screen';
+    ctx.globalCompositeOperation = light ? 'source-over' : 'screen';
 
     const strands = 20;
     for (let s = 0; s < strands; s++) {
@@ -1192,15 +1256,21 @@ function initBoundaryField() {
         else ctx.lineTo(x, y);
       }
       ctx.strokeStyle =
-        s % 2 === 0 ? 'rgba(114, 245, 255, 0.24)' : 'rgba(255, 139, 221, 0.20)';
+        s % 2 === 0
+          ? light
+            ? 'rgba(8, 132, 156, 0.28)'
+            : 'rgba(114, 245, 255, 0.24)'
+          : light
+            ? 'rgba(194, 37, 145, 0.24)'
+            : 'rgba(255, 139, 221, 0.20)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
     }
 
     if (ptr.active) {
       const halo = ctx.createRadialGradient(ptr.x, ptr.y, 2, ptr.x, ptr.y, 82);
-      halo.addColorStop(0, 'rgba(114, 245, 255, 0.34)');
-      halo.addColorStop(0.5, 'rgba(255, 139, 221, 0.14)');
+      halo.addColorStop(0, light ? 'rgba(8, 132, 156, 0.22)' : 'rgba(114, 245, 255, 0.34)');
+      halo.addColorStop(0.5, light ? 'rgba(194, 37, 145, 0.12)' : 'rgba(255, 139, 221, 0.14)');
       halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
@@ -1226,35 +1296,35 @@ function initUI() {
   );
 
   function setThemeMode(mode) {
+    const normalized = mode === 'light' ? 'light' : 'dark';
     const root = document.documentElement;
-    const isDark = mode === 'dark';
-    if (isDark) {
-      root.removeAttribute('data-theme');
-    } else {
-      root.setAttribute('data-theme', 'dual');
-    }
+    root.setAttribute('data-theme', normalized);
     if (themeBtn) {
-      themeBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+      themeBtn.setAttribute('aria-checked', normalized === 'dark' ? 'true' : 'false');
       themeBtn.querySelectorAll('.theme-switch-option').forEach((opt) => {
-        opt.classList.toggle('is-active', opt.dataset.mode === mode);
+        opt.classList.toggle('is-active', opt.dataset.mode === normalized);
       });
     }
+    window.dispatchEvent(new CustomEvent('orpheon-theme', { detail: normalized }));
     try {
-      localStorage.setItem('orpheon-theme', mode);
+      localStorage.setItem('orpheon-theme', normalized);
     } catch (_) {}
   }
 
   try {
     const saved = localStorage.getItem('orpheon-theme');
-    if (saved === 'dark' || saved === 'dual') {
-      setThemeMode(saved);
+    if (saved === 'light' || saved === 'dual') {
+      setThemeMode('light');
+    } else {
+      setThemeMode('dark');
     }
-  } catch (_) {}
+  } catch (_) {
+    setThemeMode('dark');
+  }
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      const isCurrentlyDual = document.documentElement.getAttribute('data-theme') === 'dual';
-      setThemeMode(isCurrentlyDual ? 'dark' : 'dual');
+      setThemeMode(isLightTheme() ? 'dark' : 'light');
     });
   }
 
