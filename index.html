@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dual">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORPHEON — Maison Volumétrique</title>
+  <meta
+    name="description"
+    content="Holographic concerts and intimate meet-and-greets with departed musical legends and history's greatest figures, plus chrono-restored nostalgia tours of living icons—curated from your music and social metadata."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+
+  <!-- Three.js WebGL Engine + Post-Processing for Realistic 3D Volumetric Stages -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Ambient Global Photonic Field -->
+  <canvas id="photon-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Smoked-Glass Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Orpheon Home">
+        <span class="brand-prism" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="16,2 30,27 2,27" stroke="#72F5FF" stroke-width="1.35" fill="rgba(114,245,255,0.08)" />
+            <line x1="16" y1="2" x2="16" y2="27" stroke="#FF8BDD" stroke-width="1.1" stroke-opacity="0.9" />
+            <circle cx="16" cy="18" r="3.2" fill="#FF8BDD" fill-opacity="0.92" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ORPHEON</span>
+          <span class="brand-sub">Maison Volumétrique</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#etymology">Origin ↗</a></li>
+          <li><a href="#pantheon">Pantheon ↗</a></li>
+          <li><a href="#chrono-era">Chrono-Era ↗</a></li>
+          <li><a href="#all-services">All Services ↗</a></li>
+          <li><a href="#metadata-engine">Metadata ↗</a></li>
+          <li><a href="#private-sanctuary">Private ↗</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-switch"
+          id="theme-toggle-btn"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle Dark Theme"
+          title="Switch between Editorial Light Blend and Full Dark Theme"
+        >
+          <span class="theme-switch-option is-active" data-mode="dual">☀ Light</span>
+          <span class="theme-switch-option" data-mode="dark">☾ Dark</span>
+        </button>
+        <a href="#private-sanctuary" class="btn btn--neon btn--sm">Private Event ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO — Realistic 3D WebGL Volumetric Performer & Studio Mic Stage
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Beyond Time · Enter Orpheon</span>
+
+          <h1 class="hero-title">
+            Mortals Pass.
+            <span class="hologram-type">Presence Lives.<span class="holo-asterisk">✳</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            The concerts you never saw. The legends who left too soon. The living icons restored to the electric
+            prime of their youth—and the 1-on-1 conversations you wish you could have had. Summoned from your music
+            and social metadata.
+          </p>
+
+          <div class="covenant-banner">
+            <span class="covenant-tag">Photonic Law //</span>
+            <p class="covenant-copy">
+              Arena resurrections, de-aged nostalgia tours, backstage 1-on-1 meet-and-greets, and fireside dialogues—<strong>every
+              service is on the table. Everything is possible except physical touch.</strong>
+            </p>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#metadata-engine" class="btn btn--neon">Sync Your Metadata ↗</a>
+            <a href="#private-sanctuary" class="btn btn--ghost">Private Sanctuary</a>
+          </div>
+        </div>
+
+        <!-- Realistic Three.js 3D Volumetric Stage -->
+        <div class="hero-stage-card holo-stage">
+          <div class="holo-pill">
+            <span class="pulse-dot"></span>
+            <span>HOLO-LINK // 3D VOLUMETRIC SIGNAL ACTIVE</span>
+          </div>
+          <canvas id="hero-stage-canvas" aria-label="Realistic 3D Volumetric Vocalist and Chrome Microphone Stage"></canvas>
+          <div class="hero-stage-caption">
+            <span>REAL-TIME WEBGL SCULPT · <strong>FRESNEL COHERENT OPTICS</strong></span>
+            <span>DRAG OR HOVER TO PARALLAX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ledger">
+        <div class="container ledger-grid">
+          <div class="ledger-item">
+            <span class="ledger-value">0.08 MM</span>
+            <span class="ledger-label">Volumetric Surface Fidelity</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-value">1920 – 2026</span>
+            <span class="ledger-label">De-Aged &amp; Restored Eras</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-value">1-ON-1 GAZE</span>
+            <span class="ledger-label">Unhurried Meet &amp; Greets</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-value">0.00 G MASS</span>
+            <span class="ledger-label">Pure Light · Zero Physical Touch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ORIGIN ETYMOLOGY — Orpheus × Pantheon = ORPHEON
+         ==================================================================== -->
+    <section class="section-etymology" id="etymology">
+      <div class="container">
+        <div class="etymology-header reveal">
+          <span class="eyebrow">The Name · Myth Meets Architecture</span>
+          <h2 class="section-title" style="margin-top: 0.75rem;">
+            Why We Are Called <span class="hologram-type">Orpheon.<span class="holo-asterisk">✳</span></span>
+          </h2>
+        </div>
+
+        <div class="etymology-grid reveal">
+          <div class="etymology-card">
+            <span class="etymology-tag">ROOT I · GREEK MYTH</span>
+            <h3 class="etymology-word">ORPHEUS</h3>
+            <span class="etymology-sub">The Musician Who Crossed Beyond Death</span>
+            <p>
+              In ancient myth, Orpheus played music so transcendent that the underworld itself parted—allowing him to
+              reunite with a departed soul under one sacred condition: <strong>complete presence, without physical touch.</strong>
+            </p>
+          </div>
+
+          <div class="etymology-operator" aria-hidden="true">×</div>
+
+          <div class="etymology-card etymology-card--pink">
+            <span class="etymology-tag">ROOT II · IMMORTAL TEMPLE</span>
+            <h3 class="etymology-word">PANTHEON</h3>
+            <span class="etymology-sub">The Sanctuary of Humanity's Icons</span>
+            <p>
+              A monumental hall built to honor the immortals—housing departed musical titans, history's sharpest
+              philosophers and leaders, and living artists preserved at the zenith of their prime.
+            </p>
+          </div>
+
+          <div class="etymology-operator" aria-hidden="true">=</div>
+
+          <div class="etymology-card etymology-card--fusion">
+            <span class="etymology-tag">THE SYNTHESIS · VOLUMETRIC MAISON</span>
+            <h3 class="etymology-word"><span class="hologram-type">ORPHEON</span></h3>
+            <span class="etymology-sub">Where Legends Return to Coherent Light</span>
+            <p>
+              <strong>Orpheus + Pantheon.</strong> A modern temple where song, technology, and personal metadata bridge
+              time and mortality—bringing icons back into the room for every experience imaginable, save physical touch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 01 — The Departed Pantheon (3D Orbitable Sculpted Models)
+         ==================================================================== -->
+    <section class="section-pantheon" id="pantheon">
+      <div class="container pantheon-layout">
+        <div class="pantheon-visual-frame holo-stage reveal" id="pantheon-frame">
+          <div class="holo-pill">
+            <span class="pulse-dot"></span>
+            <span>LEGACY SIGNALS // 360° ORBIT</span>
+          </div>
+          <span class="viewport-hint">Drag 360° to Inspect 3D Sculpt</span>
+          <canvas id="pantheon-canvas" aria-label="Interactive 3D sculpted holographic models"></canvas>
+
+          <div class="optical-telemetry-overlay">
+            <div class="telemetry-meta">
+              <span class="telemetry-code" id="pantheon-code">ARCHIVE // VOCALIST · 1968 RIBBON SESSION</span>
+              <span class="telemetry-subject" id="pantheon-subject">Sculpted Vocalist &amp; Studio Mic</span>
+            </div>
+            <span class="telemetry-badge" id="pantheon-proximity">1.4M EYE-CONTACT LOCK</span>
+          </div>
+        </div>
+
+        <div class="pantheon-copy reveal">
+          <span class="eyebrow">Legacy Signals · Departed Icons</span>
+          <h2 class="section-title" style="margin: 0.9rem 0 1.15rem;">
+            Legends &amp; Great Minds, <span class="hologram-type">Summoned Back<span class="holo-asterisk">✳</span></span>
+          </h2>
+          <p class="lead-copy">
+            Estate-authorized studio stems, micro-expressions, and lifelong archives are sculpted into realistic
+            three-dimensional coherent light—bringing back both stadium-shaking performances and quiet, eye-level
+            conversations.
+          </p>
+
+          <div class="archetype-selector" role="tablist" aria-label="Departed Pantheon 3D Models">
+            <button
+              class="archetype-btn is-active"
+              type="button"
+              data-archetype="0"
+              role="tab"
+              aria-selected="true"
+            >
+              <span class="archetype-num">01</span>
+              <div class="archetype-info">
+                <h3>Departed Vocalists &amp; Frontpeople</h3>
+                <p>
+                  Hear iconic voices silenced decades ago fill an acoustic hall once more—then step backstage for an
+                  intimate 1-on-1 meet-and-greet where they greet you by name and sing four bars just for you.
+                </p>
+              </div>
+              <span class="archetype-tag">Concert + 1:1</span>
+            </button>
+
+            <button
+              class="archetype-btn"
+              type="button"
+              data-archetype="1"
+              role="tab"
+              aria-selected="false"
+            >
+              <span class="archetype-num">02</span>
+              <div class="archetype-info">
+                <h3>Gone-Too-Soon Guitar Virtuosi</h3>
+                <p>
+                  Experience the unplayed final tour in 360° spatial audio, or sit three feet from a 3D holographic
+                  archtop fretboard to trade riffs, harmonic voicings, and road stories.
+                </p>
+              </div>
+              <span class="archetype-tag">Arena + Jam</span>
+            </button>
+
+            <button
+              class="archetype-btn"
+              type="button"
+              data-archetype="2"
+              role="tab"
+              aria-selected="false"
+            >
+              <span class="archetype-num">03</span>
+              <div class="archetype-info">
+                <h3>Statespeople, Orators &amp; Philosophers</h3>
+                <p>
+                  Pull up an armchair across from history's sharpest moral, political, and philosophical minds for
+                  unscripted Socratic debate, private counsel, and timeless perspective.
+                </p>
+              </div>
+              <span class="archetype-tag">Private Salon</span>
+            </button>
+
+            <button
+              class="archetype-btn"
+              type="button"
+              data-archetype="3"
+              role="tab"
+              aria-selected="false"
+            >
+              <span class="archetype-num">04</span>
+              <div class="archetype-info">
+                <h3>Scientists, Poets &amp; Visionaries</h3>
+                <p>
+                  Ask the questions their biographies never answered—reconstructed from every lecture, notebook,
+                  manuscript, and recorded cadence they left to history.
+                </p>
+              </div>
+              <span class="archetype-tag">Luminary Q&amp;A</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02 — Chrono-Acoustic De-Aging (Living Artists Rewound)
+         ==================================================================== -->
+    <section class="section-chrono" id="chrono-era">
+      <div class="container">
+        <div class="chrono-header reveal">
+          <div>
+            <span class="eyebrow eyebrow--pink">Era Reconstruction · Living Artists</span>
+            <h2 class="section-title" style="margin-top: 0.85rem;">
+              Living Icons, Rewound to Their <span class="hologram-type hologram-type--pink">Golden Year.<span class="holo-asterisk holo-asterisk--pink">✳</span></span>
+            </h2>
+          </div>
+          <p class="lead-copy" style="max-width: 48ch;">
+            Partnering directly with living artists, Orpheon holographically de-ages both 3D stage kinematics and
+            vocal formants—recreating the electricity of their most nostalgic tour decade.
+          </p>
+        </div>
+
+        <div class="chrono-chamber reveal">
+          <div class="chrono-viewport holo-stage">
+            <div class="holo-pill">
+              <span class="pulse-dot" style="background: #ff8bdd; box-shadow: 0 0 10px #ff8bdd;"></span>
+              <span>CHRONO-SCAN // ACTIVE TEMPORAL RIG</span>
+            </div>
+            <canvas id="chrono-canvas" aria-label="3D Chrono-Era Holographic Restoration Stage"></canvas>
+
+            <div class="chrono-era-watermark">
+              <span class="era-year-giant" id="era-year-display">1974</span>
+              <span class="era-tour-subtitle" id="era-tour-display">THE SUNSET STRIP CLUB RESIDENCY</span>
+            </div>
+          </div>
+
+          <div class="chrono-controls-panel">
+            <div>
+              <span class="sub-label">Select Target Temporal Restoration</span>
+              <div class="era-preset-pills" role="group" aria-label="Era Presets">
+                <button type="button" class="era-pill is-active" data-year="1974">1974 Debut</button>
+                <button type="button" class="era-pill" data-year="1984">1984 Arena</button>
+                <button type="button" class="era-pill" data-year="1994">1994 Unplugged</button>
+                <button type="button" class="era-pill" data-year="2026">2026 Neural</button>
+              </div>
+
+              <div class="scrubber-wrap">
+                <div class="scrubber-labels">
+                  <span>1970 Prime Youth</span>
+                  <span>Chrono Scrubber</span>
+                  <span>2026 Live Link</span>
+                </div>
+                <input
+                  type="range"
+                  min="1970"
+                  max="2026"
+                  value="1974"
+                  class="chrono-range"
+                  id="chrono-slider"
+                  aria-label="Scrub artist age and concert era between 1970 and 2026"
+                />
+              </div>
+            </div>
+
+            <div class="chrono-telemetry-list">
+              <div class="telemetry-row">
+                <span class="telemetry-key">Projected Artist Age</span>
+                <span class="telemetry-val" id="chrono-age">23 Years Old (De-Aged −52 Yrs)</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-key">Vocal Formant Engine</span>
+                <span class="telemetry-val" id="chrono-vocal">1974 Analog Ribbon Warmth · Tenor Bloom</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-key">Stage Lighting &amp; Optics</span>
+                <span class="telemetry-val" id="chrono-optics">Warm Amber &amp; Magenta Haze · 250-Cap Club</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-key">Artist Participation</span>
+                <span class="telemetry-val" id="chrono-link">Live Motion-Rig Link + Master Tape Fusion</span>
+              </div>
+            </div>
+
+            <p class="chrono-narrative" id="chrono-narrative">
+              You weren't born yet when they played a rain-soaked club in 1974—or perhaps it was the night you fell
+              in love. Today the living legend performs live via neural capture while standing before you in the
+              radiant skin, voice, and hunger of twenty-three.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 03 — "Everything Except Physical Touch" & All Services
+         ==================================================================== -->
+    <section class="section-services" id="all-services">
+      <div class="container">
+        <div class="manifesto-top reveal">
+          <div>
+            <span class="eyebrow">Unrestricted Repertoire</span>
+            <h2 class="section-title" style="margin: 0.9rem 0 1.15rem;">
+              All Services on the Table. <span class="hologram-type">Save Touch.<span class="holo-asterisk">✳</span></span>
+            </h2>
+            <p class="lead-copy">
+              Coherent light carries zero mass, yet delivers every nuance of presence, eye contact, wit, breath, and
+              song. Within artist and estate charters, every conceivable musical, conversational, and commemorative
+              service is open for commission—except physical contact.
+            </p>
+          </div>
+
+          <div class="touch-boundary-box holo-stage" id="touch-boundary-box">
+            <canvas id="boundary-canvas" aria-hidden="true"></canvas>
+            <div class="boundary-header">
+              <span>OPTICAL BOUNDARY TEST</span>
+              <span id="cursor-telemetry">PASS YOUR HAND / CURSOR THROUGH THE BEAM</span>
+            </div>
+            <div class="boundary-center-quote">
+              <h3>99.9% Sensory Truth.<br />0.0% Physical Matter.</h3>
+              <p>PHOTONS PART AROUND YOUR HAND — THE EMOTION STAYS.</p>
+            </div>
+            <div class="boundary-footer">
+              <span>REFRACTION: REAL-TIME</span>
+              <span>RESISTANCE: 0.00 NEWTONS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-index reveal" id="service-accordion">
+          <div class="service-row is-open">
+            <button class="service-trigger" type="button" aria-expanded="true">
+              <span class="service-roman">01</span>
+              <span class="service-name">Cathedral &amp; Arena Resurrections</span>
+              <span class="service-summary">Full-scale concerts of departed musical titans with live ensembles.</span>
+              <span class="service-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="service-drawer" style="max-height: 240px;">
+              <div class="service-drawer-inner">
+                <p class="service-detail-copy">
+                  Multi-angle 3D coherent laser projection paired with live symphony orchestras or original surviving
+                  bandmates. Every velvet shimmer, stage gesture, and improvised vocal run renders in true spatial
+                  depth with no headsets required.
+                </p>
+                <div class="service-specs">
+                  <span class="spec-chip">Wave-Field Spatial Audio</span>
+                  <span class="spec-chip">Glasses-Free 3D</span>
+                  <span class="spec-chip">Live Band Sync</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-roman">02</span>
+              <span class="service-name">Chrono-Rewind Nostalgia Concerts</span>
+              <span class="service-summary">Living artists holographically de-aged to iconic historic tours.</span>
+              <span class="service-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="service-drawer">
+              <div class="service-drawer-inner">
+                <p class="service-detail-copy">
+                  Experience classic albums performed front-to-back by living legends as they looked and sounded the
+                  week the record dropped—powered by live performer telemetry fused with prime-decade vocal restoration.
+                </p>
+                <div class="service-specs">
+                  <span class="spec-chip">De-Aged 3D Kinematics</span>
+                  <span class="spec-chip">Prime-Era Vocal Timbre</span>
+                  <span class="spec-chip">Artist-Authorized</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-roman">03</span>
+              <span class="service-name">Unhurried 1-on-1 Meet &amp; Greets</span>
+              <span class="service-summary">Eye contact, real-time dialogue, portraits &amp; personal songs.</span>
+              <span class="service-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="service-drawer">
+              <div class="service-drawer-inner">
+                <p class="service-detail-copy">
+                  Skip ten-second rope lines forever. Sit across from your hero in a private greenroom, talk about
+                  what their songs meant during your hardest year, capture studio-lit portraits side by side, and hear
+                  an acoustic request—everything short of a handshake.
+                </p>
+                <div class="service-specs">
+                  <span class="spec-chip">Eye-Line Tracking</span>
+                  <span class="spec-chip">Studio Portrait Stills</span>
+                  <span class="spec-chip">Unscripted Dialogue</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-roman">04</span>
+              <span class="service-name">Salons with History's Great Minds</span>
+              <span class="service-summary">Fireside dialogues, mentorship &amp; debates with departed luminaries.</span>
+              <span class="service-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="service-drawer">
+              <div class="service-drawer-inner">
+                <p class="service-detail-copy">
+                  Convene departed philosophers, statespeople, scientists, authors, and cultural pioneers for intimate
+                  dinner-table debates, private mentorship sessions, or bespoke keynote addresses grounded in their
+                  complete body of thought.
+                </p>
+                <div class="service-specs">
+                  <span class="spec-chip">Complete Corpus Grounding</span>
+                  <span class="spec-chip">Authentic Cadence</span>
+                  <span class="spec-chip">1-on-1 or Salon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-roman">05</span>
+              <span class="service-name">Impossible Duets &amp; Cross-Century Encores</span>
+              <span class="service-summary">Pair artists across decades—or hear legends sing modern classics.</span>
+              <span class="service-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="service-drawer">
+              <div class="service-drawer-inner">
+                <p class="service-detail-copy">
+                  Unite a 1950s jazz vocalist with a 1990s alt-rock icon, step onstage yourself to harmonize beside a
+                  resurrected virtuoso, or hear a departed legend interpret your wedding song in their unmistakable voice.
+                </p>
+                <div class="service-specs">
+                  <span class="spec-chip">Multi-Era Harmonies</span>
+                  <span class="spec-chip">Custom Arrangements</span>
+                  <span class="spec-chip">Live Guest Duets</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-roman">06</span>
+              <span class="service-name">Bespoke Personal Commissions &amp; Tributes</span>
+              <span class="service-summary">Milestone serenades, private rehearsals &amp; carte-blanche requests.</span>
+              <span class="service-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="service-drawer">
+              <div class="service-drawer-inner">
+                <p class="service-detail-copy">
+                  Midnight piano serenades for two, private songwriting sessions with a de-aged maestro, anniversary
+                  dedications, or quiet philosophical solace—every service is on the table, bounded solely by zero
+                  physical touch.
+                </p>
+                <div class="service-specs">
+                  <span class="spec-chip">Carte Blanche Curation</span>
+                  <span class="spec-chip">Strict NDA</span>
+                  <span class="spec-chip">Zero Physical Contact</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04 — Metadata Resonance Engine
+         ==================================================================== -->
+    <section class="section-metadata" id="metadata-engine">
+      <div class="container">
+        <div class="metadata-header reveal">
+          <span class="eyebrow">Next-Gen Frequencies · Metadata Curation</span>
+          <h2 class="section-title" style="margin: 0.9rem 0 1.15rem;">
+            Decoded From Your <span class="hologram-type">App &amp; Social Metadata.<span class="holo-asterisk">✳</span></span>
+          </h2>
+          <p class="lead-copy">
+            No surveys, ever. With encrypted read-only permission, Orpheon reads the metadata from your music apps and
+            social media—analyzing 2:00 AM repeat tracks, replayed live bridges, saved archival reels, and bookmarked
+            quotes to summon the exact icons, eras, and conversations etched into your life.
+          </p>
+        </div>
+
+        <div class="metadata-workbench reveal">
+          <div class="metadata-input-card">
+            <div>
+              <span class="sub-label">01 · Toggle Connected Metadata Streams</span>
+              <div class="source-grid" id="source-grid">
+                <button type="button" class="source-toggle is-connected" data-source="Spotify">
+                  <div>
+                    <span class="source-name">Spotify</span>
+                    <span class="source-signal">2AM loops · skip/replay timestamps</span>
+                  </div>
+                  <span class="source-status-dot"></span>
+                </button>
+
+                <button type="button" class="source-toggle is-connected" data-source="Apple Music">
+                  <div>
+                    <span class="source-name">Apple Music &amp; Tidal</span>
+                    <span class="source-signal">Decade clustering · lossless stems</span>
+                  </div>
+                  <span class="source-status-dot"></span>
+                </button>
+
+                <button type="button" class="source-toggle is-connected" data-source="Instagram">
+                  <div>
+                    <span class="source-name">Instagram</span>
+                    <span class="source-signal">Saved archival reels · era aesthetics</span>
+                  </div>
+                  <span class="source-status-dot"></span>
+                </button>
+
+                <button type="button" class="source-toggle" data-source="TikTok">
+                  <div>
+                    <span class="source-name">TikTok</span>
+                    <span class="source-signal">Audio dwell-time · nostalgia edits</span>
+                  </div>
+                  <span class="source-status-dot"></span>
+                </button>
+
+                <button type="button" class="source-toggle is-connected" data-source="X / Bookmarks">
+                  <div>
+                    <span class="source-name">X &amp; Bookmarks</span>
+                    <span class="source-signal">Saved quotes · historical figures</span>
+                  </div>
+                  <span class="source-status-dot"></span>
+                </button>
+
+                <button type="button" class="source-toggle" data-source="Vinyl &amp; Tickets">
+                  <div>
+                    <span class="source-name">Ticket &amp; Vinyl Graph</span>
+                    <span class="source-signal">Missed tours · pressing years</span>
+                  </div>
+                  <span class="source-status-dot"></span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="sub-label">02 · Preview Sample Metadata Archetype</span>
+              <div class="persona-tabs" id="persona-tabs">
+                <button type="button" class="persona-btn is-selected" data-persona="vinyl">
+                  <strong>Nocturnal 70s Rock &amp; Stoic Philosophy</strong>
+                  <span>1971–1977 PEAK</span>
+                </button>
+                <button type="button" class="persona-btn" data-persona="unplugged">
+                  <strong>90s Unplugged Alt-Soul &amp; Literary Icons</strong>
+                  <span>1991–1997 PEAK</span>
+                </button>
+                <button type="button" class="persona-btn" data-persona="velvet">
+                  <strong>Golden-Age Jazz, Classical &amp; Statespeople</strong>
+                  <span>1955–1966 PEAK</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--neon" id="synthesize-btn" style="width: 100%;">
+              Re-Synthesize Metadata Dossier ↗
+            </button>
+          </div>
+
+          <div class="metadata-output-card" id="dossier-card">
+            <div class="dossier-top">
+              <span class="dossier-id" id="dossier-id">RESONANCE DOSSIER // #ORP-7492</span>
+              <span class="confidence-pill" id="dossier-sources-count">4 ACTIVE METADATA STREAMS · 95.8% MATCH</span>
+            </div>
+
+            <div>
+              <span class="sub-label" style="margin-bottom: 0.55rem;">Extracted Metadata Signatures</span>
+              <div class="extracted-signals" id="extracted-signals">
+                <span class="signal-tag">Spotify Graph Synced</span>
+                <span class="signal-tag">Apple Music Graph Synced</span>
+                <span class="signal-tag">02:14 AM Repeat Cadence (×43)</span>
+                <span class="signal-tag">Era Affinity: 1971–1976 Analog Live</span>
+                <span class="signal-tag">Saved Reels: Backstage 16mm Footage</span>
+              </div>
+            </div>
+
+            <div class="summoning-cards" id="summoning-cards">
+              <div class="summon-item">
+                <span class="summon-role">Departed Resurrection Concert</span>
+                <h3 class="summon-headline" id="res-title">1971 Fillmore East Acoustic &amp; Electric Encore</h3>
+                <p class="summon-desc" id="res-desc">
+                  Decoded from your late-night replays of live B-sides: opens with an extended 9-minute volumetric
+                  slide-guitar prelude never performed after 1971.
+                </p>
+              </div>
+
+              <div class="summon-item summon-item--chrono">
+                <span class="summon-role">De-Aged Living Icon Restoration</span>
+                <h3 class="summon-headline" id="deage-title">1975 Laurel Canyon Songbook (Restored to Age 25)</h3>
+                <p class="summon-desc" id="deage-desc">
+                  Matched to your lossless album loops and saved archival clips—crystallizing pure 1975 vocal formants
+                  in an intimate 80-seat stage.
+                </p>
+              </div>
+
+              <div class="summon-item">
+                <span class="summon-role">1-on-1 Meet &amp; Greet + Luminary Salon</span>
+                <h3 class="summon-headline" id="salon-title">Post-Show Greenroom &amp; Midnight Stoic Counsel</h3>
+                <p class="summon-desc" id="salon-desc">
+                  Seeded from your social bookmarks on time and legacy—your luminary opens the conversation referencing
+                  the exact passage you saved at midnight.
+                </p>
+              </div>
+            </div>
+
+            <p class="metadata-privacy-note">
+              ZERO-RETENTION ENCLAVE // Metadata tokens calibrate repertoire, era year, and conversational context in
+              ephemeral memory, then purge cryptographically upon curtain fall.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05 — The Sovereign Tier: Private Sanctuary Events
+         ==================================================================== -->
+    <section class="section-private" id="private-sanctuary">
+      <div class="container">
+        <div class="private-hero-banner holo-stage reveal">
+          <div class="holo-pill">
+            <span class="pulse-dot" style="background: #ff8bdd; box-shadow: 0 0 10px #ff8bdd;"></span>
+            <span>EXCEPTIONAL · BY INVITATION // 3D CONCERT GRAND</span>
+          </div>
+          <canvas id="sanctuary-canvas" aria-label="3D Holographic Concert Grand Piano in Private Sanctuary"></canvas>
+          <div class="private-banner-scrim"></div>
+
+          <div class="private-banner-content">
+            <span class="sovereign-badge">Sovereign Tier · Bespoke Private Events</span>
+            <h2 class="section-title">
+              Your Estate. Your Guests. <span class="hologram-type hologram-type--pink">History's Encore.<span class="holo-asterisk holo-asterisk--pink">✳</span></span>
+            </h2>
+            <p class="lead-copy" style="margin-top: 0.9rem; color: #b6ceda;">
+              Within 48 hours, Orpheon's optical architects transform your private residence, cliffside pavilion,
+              superyacht, or gala into an invisible 3D volumetric concert hall and salon.
+            </p>
+          </div>
+        </div>
+
+        <div class="tiers-and-concierge reveal">
+          <div class="tier-comparison">
+            <div class="tier-box">
+              <div class="tier-header">
+                <h3 class="tier-title">Maison Season &amp; Greenroom</h3>
+                <span class="tier-price">FROM $1,400 / SEAT</span>
+              </div>
+              <p style="font-size: 1rem; color: var(--text-secondary);">
+                Intimate amphitheater evenings in New York, London, Tokyo, Paris, and Los Angeles—with optional
+                post-show 1-on-1 volumetric meet-and-greets.
+              </p>
+              <ul class="tier-features">
+                <li>Cohort metadata curation shapes each evening's encore</li>
+                <li>Departed icon resurrections &amp; chrono-era album nights</li>
+                <li>Optional 15-minute private backstage light-chamber audience</li>
+              </ul>
+            </div>
+
+            <div class="tier-box tier-box--sovereign">
+              <div class="tier-header">
+                <h3 class="tier-title">The Private Sanctuary Event</h3>
+                <span class="tier-price">BESPOKE COMMISSION</span>
+              </div>
+              <p style="font-size: 1rem; color: #e8faff;">
+                Unrestricted private deployment anywhere on Earth for 1 to 250 guests—calibrated to your personal
+                metadata or blended across your entire guest list.
+              </p>
+              <ul class="tier-features">
+                <li>Portable Orpheon 3D coherent laser stage installed in your residence</li>
+                <li>Summon any departed musician, historical luminary, or de-aged living artist</li>
+                <li>Collective Guest Metadata Sync—every guest hears the era they love most</li>
+                <li>Unhurried dinner-table dialogues, custom dedications &amp; impossible duets</li>
+                <li>Dedicated acoustic director, estate licensing concierge &amp; strict NDA</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="commission-form-card">
+            <span class="eyebrow eyebrow--pink">Exceptional · By Invitation</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; text-transform: uppercase; margin-top: 0.6rem;">
+              Commission a Private Event
+            </h3>
+            <p style="font-size: 1rem; color: var(--text-secondary); margin-top: 0.35rem;">
+              Every musical, historical, and conversational service is available—bounded solely by zero physical contact.
+            </p>
+
+            <form id="commission-form" class="form-grid">
+              <div class="form-field">
+                <label for="comm-tier">Experience Format</label>
+                <select id="comm-tier" required>
+                  <option value="Private Estate Sanctuary (Sovereign Tier)">Private Estate Sanctuary (Sovereign Tier)</option>
+                  <option value="Solo 1-on-1 Midnight Audience">Solo 1-on-1 Midnight Audience</option>
+                  <option value="Intimate Dinner Salon with Luminary">Intimate Dinner Salon with Luminary</option>
+                  <option value="Private Gala / Superyacht Spectacle">Private Gala / Superyacht Spectacle</option>
+                  <option value="Maison Season Greenroom Pass">Maison Season Greenroom Pass</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="comm-modality">Primary Summoning Modality</label>
+                <select id="comm-modality" required>
+                  <option value="Departed Musical Icon (Concert + 1:1)">Departed Musical Icon (Concert + 1:1)</option>
+                  <option value="De-Aged Living Artist (Nostalgia Era)">De-Aged Living Artist (Nostalgia Era)</option>
+                  <option value="Departed Historical / Cultural Figure">Departed Historical / Cultural Figure</option>
+                  <option value="Cross-Century Duet &amp; Multi-Act">Cross-Century Duet &amp; Multi-Act</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="comm-metadata">Metadata Calibration</label>
+                <select id="comm-metadata">
+                  <option value="Host Personal Music &amp; Social Metadata">Host Personal Music &amp; Social Metadata</option>
+                  <option value="Collective Guest-List Metadata Blend">Collective Guest-List Metadata Blend</option>
+                  <option value="Bespoke Archival / Era Specification">Bespoke Archival / Era Specification</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="comm-city">Destination City / Residence</label>
+                <input type="text" id="comm-city" placeholder="e.g., Malibu, Lake Como, Kyoto, NYC" required />
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="comm-vision">Requested Artist, Historical Figure, Target Year, or Vision</label>
+                <textarea
+                  id="comm-vision"
+                  rows="3"
+                  placeholder="Describe the icon, prime decade (e.g., 1974 acoustic set), or fireside conversation you wish to bring into the light..."
+                ></textarea>
+              </div>
+
+              <div class="form-field">
+                <label for="comm-name">Your Name / Family Office</label>
+                <input type="text" id="comm-name" placeholder="Name or Representative" required />
+              </div>
+
+              <div class="form-field">
+                <label for="comm-email">Private Dispatch Channel</label>
+                <input type="email" id="comm-email" placeholder="concierge@domain.com" required />
+              </div>
+
+              <div class="form-field form-field--full" style="margin-top: 0.35rem;">
+                <button type="submit" class="btn btn--neon" style="width: 100%;">
+                  Request Sovereign Dossier &amp; 3D Stage Assessment ↗
+                </button>
+              </div>
+            </form>
+
+            <div class="commission-confirmation" id="commission-confirmation" role="status" aria-live="polite">
+              <h4 id="confirm-heading">Commission Dossier Initiated</h4>
+              <p id="confirm-body"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="brand">
+            <span class="brand-prism" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="16,2 30,27 2,27" stroke="#72F5FF" stroke-width="1.35" fill="rgba(114,245,255,0.08)" />
+                <line x1="16" y1="2" x2="16" y2="27" stroke="#FF8BDD" stroke-width="1.1" stroke-opacity="0.9" />
+                <circle cx="16" cy="18" r="3.2" fill="#FF8BDD" fill-opacity="0.92" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" style="color: #e8faff;">ORPHEON</span>
+              <span class="brand-sub" style="color: #a7bfce;">Maison Volumétrique</span>
+            </span>
+          </div>
+          <p class="footer-motto">
+            “Everything that voice, gaze, memory, and coherent light can bestow—save physical touch.”
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Experiences</h4>
+            <ul>
+              <li><a href="#etymology">Orpheus × Pantheon</a></li>
+              <li><a href="#pantheon">Departed Resurrections</a></li>
+              <li><a href="#chrono-era">Chrono-Era De-Aging</a></li>
+              <li><a href="#all-services">1-on-1 Meet &amp; Greets</a></li>
+              <li><a href="#all-services">Luminary Salons</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Architecture</h4>
+            <ul>
+              <li><a href="#metadata-engine">Metadata Resonance</a></li>
+              <li><a href="#private-sanctuary">Private Sanctuary</a></li>
+              <li><a href="#all-services">Estate &amp; Artist Charter</a></li>
+              <li><a href="#metadata-engine">Enclave Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Residencies</h4>
+            <ul>
+              <li><a href="#private-sanctuary">New York · Los Angeles</a></li>
+              <li><a href="#private-sanctuary">London · Paris · Geneva</a></li>
+              <li><a href="#private-sanctuary">Tokyo · Singapore</a></li>
+              <li><a href="#private-sanctuary">Worldwide Private Estates</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ORPHEON VOLUMETRIC ARCHIVE &amp; STAGE. ILLUSTRATIVE CONCEPTS · ESTATE &amp; ARTIST RIGHTS RESPECTED.</span>
+        <span>HOLO-OPTICS // #72F5FF · #FF8BDD · 532NM</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js?v=3"></script>
+</body>
+</html>

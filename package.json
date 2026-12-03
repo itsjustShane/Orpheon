@@ -1,0 +1,11 @@
+{
+  "name": "orpheon-volumetric-maison",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ORPHEON — Volumetric Holographic Concerts, Chrono-De-Aged Nostalgia Tours & Luminary Salons",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
