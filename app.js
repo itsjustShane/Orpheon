@@ -1112,9 +1112,10 @@ function initSanctuary3D() {
   stage.add(piano);
 
   // Concentric Floor Light Rings (matching Figma Make #private concentric rings)
+  const floorRings = [];
   [1.35, 1.75, 2.15].forEach((rad, i) => {
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(rad, 0.008, 12, 96),
+      new THREE.TorusGeometry(rad, 0.01, 12, 96),
       new THREE.MeshBasicMaterial({
         color: i % 2 === 0 ? 0x72f5ff : 0xff8bdd,
         transparent: true,
@@ -1124,16 +1125,32 @@ function initSanctuary3D() {
     ring.rotation.x = Math.PI / 2;
     ring.position.y = -0.86;
     stage.add(ring);
+    floorRings.push(ring);
   });
 
   stage.position.set(0.88, -0.08, 0);
   scene.add(stage);
 
   onThemeChange((light) => {
-    cyanHolo.uniforms.uPrimary.value.setHex(light ? 0x067d96 : 0x72f5ff);
-    cyanHolo.uniforms.uSecondary.value.setHex(light ? 0xb81c88 : 0xff8bdd);
-    pinkHolo.uniforms.uPrimary.value.setHex(light ? 0xb81c88 : 0xff8bdd);
-    pinkHolo.uniforms.uSecondary.value.setHex(light ? 0xb57c28 : 0xe6c187);
+    cyanHolo.uniforms.uPrimary.value.setHex(light ? 0x045d70 : 0x72f5ff);
+    cyanHolo.uniforms.uSecondary.value.setHex(light ? 0x911269 : 0xff8bdd);
+    cyanHolo.uniforms.uCore.value.setHex(light ? 0x0b2538 : 0x10324a);
+    cyanHolo.uniforms.uOpacity.value = light ? 0.96 : 0.88;
+
+    pinkHolo.uniforms.uPrimary.value.setHex(light ? 0x911269 : 0xff8bdd);
+    pinkHolo.uniforms.uSecondary.value.setHex(light ? 0x045d70 : 0xe6c187);
+    pinkHolo.uniforms.uCore.value.setHex(light ? 0x260d24 : 0x10324a);
+    pinkHolo.uniforms.uOpacity.value = light ? 0.95 : 0.85;
+
+    chromeMat.color.setHex(light ? 0x163244 : 0xe8faff);
+    chromeMat.emissive.setHex(light ? 0x06202e : 0x1a1026);
+
+    floorRings.forEach((r, idx) => {
+      r.material.color.setHex(
+        light ? (idx % 2 === 0 ? 0x056b7f : 0xa8197b) : idx % 2 === 0 ? 0x72f5ff : 0xff8bdd
+      );
+      r.material.opacity = light ? 0.48 - idx * 0.1 : 0.35 - idx * 0.08;
+    });
   });
 
   let visible = true;

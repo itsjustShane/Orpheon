@@ -2026,8 +2026,26 @@ input[type="range"].chrono-range::-webkit-slider-thumb {
    ========================================================================== */
 
 @media (max-width: 1080px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    row-gap: 0.65rem;
+  }
+
+  .site-header nav {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--line-subtle);
+    padding-top: 0.55rem;
+    overflow-x: auto;
+  }
+
   .nav-links {
-    display: none;
+    gap: 1.15rem;
+    white-space: nowrap;
+  }
+
+  .hero {
+    padding-top: 9.2rem;
   }
 
   .etymology-grid,
